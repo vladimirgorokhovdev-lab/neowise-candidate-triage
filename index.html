@@ -56,20 +56,23 @@
       message.focus();
     }
 
+    function clearResult() {
+      result.hidden = true;
+      topic.textContent = "";
+      draft.textContent = "";
+    }
+
     message.addEventListener("input", () => {
-      if (message.hasAttribute("aria-invalid")) {
-        message.removeAttribute("aria-invalid");
-        status.textContent = "";
-      }
+      clearResult();
+      message.removeAttribute("aria-invalid");
+      status.textContent = "";
     });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (button.disabled) return;
 
-      result.hidden = true;
-      topic.textContent = "";
-      draft.textContent = "";
+      clearResult();
 
       const text = message.value.trim();
       if (!text) {
